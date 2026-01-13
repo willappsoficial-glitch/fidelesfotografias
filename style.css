@@ -1,0 +1,560 @@
+/* Reset e Variáveis */
+:root {
+    --primary-color: #ffffff;
+    --accent-color: #00d2ff; /* Azul ciano vibrante */
+    --accent-secondary: #7928CA; /* Roxo para contraste no gradiente */
+    --bg-dark: #0a0a0a;
+    --bg-darker: #050505;
+    --text-color: #e0e0e0;
+    --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-dark);
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+/* Container Geral */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.7rem 5%;
+    background: rgba(10, 10, 10, 0.95); /* Fundo mais escuro e sólido */
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+/* --- NOVO ESTILO DO LOGO --- */
+.logo img {
+    height: 65px; /* Um pouco maior */
+    width: 65px;
+    object-fit: contain;
+    border-radius: 50%; /* Formato circular de lente */
+    background-color: var(--bg-dark); /* Garante fundo escuro dentro do círculo */
+    
+    /* Borda temática brilhante usando gradiente */
+    border: 2px solid transparent; /* Borda base transparente */
+    background-image: linear-gradient(var(--bg-dark), var(--bg-dark)), 
+                      linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    background-origin: border-box;
+    background-clip: content-box, border-box;
+    
+    /* Brilho externo */
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.3);
+    transition: all 0.4s ease;
+}
+
+.logo img:hover {
+    /* Efeito de "foco" ao passar o mouse */
+    box-shadow: 0 0 25px rgba(0, 210, 255, 0.7), 0 0 10px var(--primary-color);
+    transform: rotate(-5deg) scale(1.05); /* Leve rotação e aumento */
+}
+/* --------------------------- */
+
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li a {
+    color: var(--primary-color);
+    text-decoration: none;
+    margin-left: 2rem;
+    font-weight: 500;
+    transition: color 0.3s;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    position: relative;
+}
+
+.nav-links li a::after {
+    content: '';
+    position: absolute;
+    width: 0; height: 2px;
+    bottom: -5px; left: 0;
+    background-color: var(--accent-color);
+    transition: width 0.3s;
+}
+.nav-links li a:hover::after {
+    width: 100%;
+}
+
+.hamburger {
+    display: none;
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    /* Usando uma imagem de estádio mais dramática */
+    background: url('https://images.unsplash.com/photo-1510566337590-2fc1f21d36a4?q=80&w=1920&auto=format&fit=crop') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    text-align: center;
+    background-attachment: fixed; /* Efeito parallax simples */
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.6), rgba(10,10,10,1)); /* Gradiente para o preto no final */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 2rem;
+    max-width: 800px;
+}
+
+.hero h1 {
+    font-size: 4.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: 3px;
+    line-height: 1.1;
+}
+
+.hero p {
+    font-size: 1.3rem;
+    margin-bottom: 2.5rem;
+    color: #ccc;
+    font-weight: 300;
+}
+
+/* Efeito Glitch no H1 (Mantido) */
+.glitch { position: relative; }
+.glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: transparent;
+    opacity: 0.8;
+}
+.glitch::before {
+    left: 2px; text-shadow: -2px 0 red; clip: rect(24px, 550px, 90px, 0); animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+.glitch::after {
+    left: -2px; text-shadow: -2px 0 blue; clip: rect(85px, 550px, 140px, 0); animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+@keyframes glitch-anim {
+    0% { clip: rect(10px, 9999px, 30px, 0); }
+    100% { clip: rect(80px, 9999px, 120px, 0); }
+}
+
+/* Botões */
+.cta-buttons { display: flex; gap: 1.5rem; justify-content: center; }
+.btn {
+    padding: 14px 35px;
+    border: none;
+    border-radius: 4px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+}
+.btn-primary {
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+.btn-primary:hover {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: #000;
+    box-shadow: 0 0 20px rgba(0, 210, 255, 0.6);
+}
+.btn-whatsapp {
+    background-color: #25D366;
+    color: white;
+    border: 2px solid #25D366;
+}
+.btn-whatsapp:hover {
+    background-color: transparent;
+    box-shadow: 0 0 20px rgba(37, 211, 102, 0.6);
+}
+
+
+/* Mira da Câmera (Viewfinder) - Cantos */
+.viewfinder {
+    position: absolute;
+    width: 50px; height: 50px;
+    border-color: rgba(255, 255, 255, 0.3);
+    border-style: solid;
+    z-index: 1;
+    pointer-events: none;
+}
+.vf-tl { top: 30px; left: 30px; border-width: 2px 0 0 2px; }
+.vf-tr { top: 30px; right: 30px; border-width: 2px 2px 0 0; }
+.vf-bl { bottom: 30px; left: 30px; border-width: 0 0 2px 2px; }
+.vf-br { bottom: 30px; right: 30px; border-width: 0 2px 2px 0; }
+
+/* Seções Gerais */
+.section { padding: 6rem 0; }
+.dark-bg { background-color: var(--bg-darker); }
+.section-title {
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: 4rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--primary-color);
+}
+.section-title::after {
+    content: ''; display: block; width: 80px; height: 4px;
+    background: var(--accent-color); margin: 15px auto 0;
+    box-shadow: 0 0 10px var(--accent-color);
+}
+
+/* --- NOVO ESTILO DA FOTO DE PERFIL (Sobre) --- */
+.about-container {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+}
+
+/* Wrapper para criar o efeito de energia atrás da foto */
+.about-img-wrapper {
+    flex: 1;
+    position: relative;
+    /* Z-index garante que o brilho fique atrás da imagem */
+    z-index: 1; 
+    padding: 10px; /* Espaço para o brilho aparecer */
+}
+
+/* O "Campo de Energia" animado atrás da foto */
+.about-img-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: -1; /* Atrás da imagem */
+    /* Gradiente com as cores do tema */
+    background: linear-gradient(45deg, var(--accent-color), var(--accent-secondary), var(--primary-color));
+    background-size: 300%; /* Tamanho maior para animar */
+    border-radius: 15px;
+    filter: blur(25px); /* O desfoque cria o efeito de brilho/energia */
+    opacity: 0.6;
+    animation: glowingEnergy 8s linear infinite alternate; /* Animação do gradiente */
+}
+
+.about-img-wrapper img {
+    width: 100%;
+    border-radius: 10px;
+    /* Uma borda sutil na própria imagem */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    /* Sombra escura para destacar do fundo brilhante */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8); 
+    transition: transform 0.3s ease;
+}
+
+.about-img-wrapper img:hover {
+    transform: scale(1.03); /* Zoom sutil ao passar o mouse */
+}
+
+/* Animação do Campo de Energia */
+@keyframes glowingEnergy {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+.about-text {
+    flex: 1;
+}
+.about-text h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--accent-color);
+}
+.about-text p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #d0d0d0;
+}
+/* -------------------------------------------- */
+
+
+/* Social Icons */
+.social-icons {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+.social-icons a {
+    color: var(--text-color);
+    font-size: 1.8rem;
+    transition: all 0.3s;
+    display: flex; align-items: center; justify-content: center;
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+}
+.social-icons a:hover {
+    color: var(--accent-color);
+    background: rgba(0, 210, 255, 0.1);
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+}
+
+/* Serviços */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+}
+.service-card {
+    background: linear-gradient(145deg, #121212, #0a0a0a);
+    padding: 3rem 2rem;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+/* Efeito de hover no card de serviço */
+.service-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; width: 100%; height: 3px;
+    background: var(--accent-color);
+    transform: scaleX(0); transition: transform 0.4s ease;
+}
+.service-card:hover::before { transform: scaleX(1); }
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+    border-color: rgba(0, 210, 255, 0.2);
+}
+.service-card i {
+    font-size: 3.5rem;
+    color: var(--accent-color);
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 10px rgba(0, 210, 255, 0.3);
+}
+.service-card h3 { font-size: 1.5rem; margin-bottom: 1rem; color: var(--primary-color); }
+.service-card p { color: #aaa; line-height: 1.6; }
+
+/* Galeria */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 1.5rem;
+}
+.gallery-item {
+    overflow: hidden;
+    border-radius: 8px;
+    height: 300px;
+    border: 1px solid rgba(255,255,255,0.1);
+    position: relative;
+}
+.gallery-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+    filter: grayscale(30%) contrast(110%); /* Look mais dramático */
+}
+.gallery-item:hover img {
+    transform: scale(1.1);
+    filter: grayscale(0%) contrast(100%);
+}
+/* Overlay de hover na galeria */
+.gallery-item::after {
+    content: ''; position: absolute;
+    top:0; left:0; width:100%; height:100%;
+    background: rgba(0, 210, 255, 0.2);
+    opacity: 0; transition: opacity 0.3s;
+    pointer-events: none;
+}
+.gallery-item:hover::after { opacity: 1; }
+
+
+/* Contato Form */
+#contact-form { max-width: 600px; margin: 0 auto; background: rgba(255,255,255,0.02); padding: 3rem; border-radius: 15px; border: 1px solid rgba(255,255,255,0.05); }
+.input-group { position: relative; margin-bottom: 2.5rem; }
+.input-group input, .input-group textarea {
+    width: 100%; padding: 12px 0;
+    background: transparent; border: none;
+    border-bottom: 2px solid #333;
+    color: #fff; font-size: 1.1rem; outline: none;
+    transition: border-color 0.3s;
+}
+.input-group textarea { resize: vertical; height: 120px; }
+.input-group label {
+    position: absolute; top: 12px; left: 0;
+    color: #777; pointer-events: none;
+    transition: 0.3s ease all; font-size: 1.1rem;
+}
+.input-group input:focus ~ label,
+.input-group input:not(:placeholder-shown) ~ label,
+.input-group textarea:focus ~ label,
+.input-group textarea:not(:placeholder-shown) ~ label {
+    top: -25px; font-size: 0.9rem; color: var(--accent-color);
+}
+.input-group input:focus, .input-group textarea:focus {
+    border-bottom-color: var(--accent-color);
+}
+.btn-submit {
+    width: 100%; padding: 15px;
+    background: var(--accent-color); color: #000;
+    font-size: 1.1rem; border-radius: 5px;
+    border: none; font-weight: bold; cursor: pointer;
+    transition: 0.3s;
+}
+.btn-submit:hover {
+    box-shadow: 0 0 20px rgba(0, 210, 255, 0.5);
+    transform: translateY(-3px);
+}
+#form-status { margin-top: 1rem; text-align: center; font-weight: bold; }
+
+footer {
+    text-align: center; padding: 3rem;
+    background: var(--bg-darker);
+    border-top: 1px solid #222;
+    font-size: 0.9rem; color: #777;
+}
+
+/* Scroll Animation */
+.reveal { opacity: 0; transform: translateY(50px); transition: all 1s cubic-bezier(0.19, 1, 0.22, 1); }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+/* Responsivo */
+@media (max-width: 992px) {
+    .about-container { flex-direction: column; text-align: center; }
+    .hero h1 { font-size: 3.5rem; }
+    .section-title { font-size: 2.5rem; }
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        position: fixed; background: var(--bg-darker);
+        height: 100vh; width: 100%; flex-direction: column;
+        top: 0; right: -100%; justify-content: center;
+        align-items: center; transition: 0.5s ease;
+    }
+    .nav-links.nav-active { right: 0; }
+    .nav-links li { margin: 2rem 0; }
+    .hamburger { display: block; z-index: 1001; }
+    .hero h1 { font-size: 2.8rem; }
+    .viewfinder { display: none; } /* Esconde a mira em telas pequenas */
+}
+/* ... (resto do CSS acima) ... */
+
+/* --- LIGHTBOX (GALERIA EXPANDIDA) --- */
+.lightbox {
+    position: fixed;
+    z-index: 2000; /* Acima de tudo, inclusive navbar */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.95); /* Fundo quase preto */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none; /* Invisível e não clicável por padrão */
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.lightbox.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+    border: 2px solid var(--accent-color); /* Borda fina na cor do tema */
+    border-radius: 4px;
+    transform: scale(0.8);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Efeito de "pop" elástico */
+    object-fit: contain; /* Garante que a foto inteira apareça sem cortar */
+}
+
+.lightbox.active img {
+    transform: scale(1); /* Zoom normal ao abrir */
+}
+
+/* Botão de Fechar (X) */
+#close-lightbox {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: #fff;
+    font-size: 3rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s;
+    z-index: 2001;
+}
+
+#close-lightbox:hover {
+    color: var(--accent-color);
+    transform: scale(1.1);
+}
+
+/* Cursor de zoom na galeria original */
+.gallery-item img {
+    cursor: zoom-in; 
+}
+/* --- CRÉDITOS DO DESENVOLVEDOR --- */
+.dev-credits {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+.dev-credits a {
+    color: #fff; /* Cor branca para destaque sutil */
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border-bottom: 1px dotted transparent;
+}
+
+.dev-credits a:hover {
+    color: var(--accent-color); /* Fica azul ciano ao passar o mouse */
+    border-bottom: 1px dotted var(--accent-color);
+    text-shadow: 0 0 8px var(--accent-color); /* Leve brilho neon */
+}

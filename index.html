@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fideles Fotografias | Esporte & Diversidade</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <img src="logo.jpeg" alt="Fideles Fotografias Logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Início</a></li>
+            <li><a href="#portfolio">Portfólio</a></li>
+            <li><a href="#services">Serviços</a></li>
+            <li><a href="#contact">Contato</a></li>
+        </ul>
+        <div class="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="glitch" data-text="Fideles Fotografias">Fideles Fotografias</h1>
+            <p>Capturando a emoção do esporte e a beleza da diversidade.</p>
+            <div class="cta-buttons">
+                <a href="#portfolio" class="btn btn-primary">Ver Trabalhos</a>
+                <a href="https://wa.me/5584996079488" target="_blank" class="btn btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> Orçamento
+                </a>
+            </div>
+        </div>
+        <div class="viewfinder vf-tl"></div>
+        <div class="viewfinder vf-tr"></div>
+        <div class="viewfinder vf-bl"></div>
+        <div class="viewfinder vf-br"></div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container about-container">
+            <div class="about-img-wrapper reveal">
+                <img src="victor.jpeg" alt="Fotógrafo Victor Fideles">
+            </div>
+            <div class="about-text reveal">
+                <h2>O Olhar por Trás da Lente</h2>
+                <p>Especialista em capturar o momento exato da ação e a essência de cada pessoa. Com foco em fotografia esportiva de alto desempenho e ensaios diversos, meu objetivo é eternizar memórias com qualidade e criatividade.</p>
+                <ul class="social-icons">
+                    <li><a href="https://instagram.com/Fideles_fotografias" target="_blank"><i class="fab fa-instagram"></i></a></li>
+                    <li><a href="mailto:victorffs123@gmail.com"><i class="fas fa-envelope"></i></a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section dark-bg">
+        <div class="container">
+            <h2 class="section-title">Serviços</h2>
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <i class="fas fa-running"></i>
+                    <h3>Foto Esportiva</h3>
+                    <p>Cobertura de jogos, torneios e atletas individuais. O foco na bola e na emoção.</p>
+                </div>
+                <div class="service-card reveal">
+                    <i class="fas fa-users"></i>
+                    <h3>Diversidade & Eventos</h3>
+                    <p>Ensaios pessoais, eventos sociais e retratos que mostram quem você é.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="section">
+        <div class="container">
+            <h2 class="section-title">Galeria Recente</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="foto 1.jpeg" alt="Foto 1"></div>
+                <div class="gallery-item"><img src="foto 2.jpeg" alt="Foto 2"></div>
+                <div class="gallery-item"><img src="foto 3.jpeg" alt="Foto 3"></div>
+                <div class="gallery-item"><img src="foto 4.jpeg" alt="Foto 4"></div>
+                <div class="gallery-item"><img src="foto 5.jpeg" alt="Foto 5"></div>
+                <div class="gallery-item"><img src="foto 6.jpeg" alt="Foto 6"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section dark-bg">
+        <div class="container contact-container">
+            <h2 class="section-title">Entre em Contato</h2>
+            <form id="contact-form">
+                <div class="input-group">
+                    <input type="text" name="nome" id="nome" required placeholder=" ">
+                    <label for="nome">Seu Nome</label>
+                </div>
+                <div class="input-group">
+                    <input type="email" name="email" id="email" required placeholder=" ">
+                    <label for="email">Seu E-mail</label>
+                </div>
+                <div class="input-group">
+                    <textarea name="mensagem" id="mensagem" required placeholder=" "></textarea>
+                    <label for="mensagem">Como posso ajudar?</label>
+                </div>
+                <button type="submit" class="btn btn-submit">Enviar Mensagem</button>
+                <p id="form-status"></p>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Fideles Fotografias. Todos os direitos reservados.</p>
+        
+        <p class="dev-credits">
+            Desenvolvido por <a href="https://wa.me/5584996106961" target="_blank">WillWeb</a>
+        </p>
+    </footer>
+    <div id="lightbox" class="lightbox">
+        <span id="close-lightbox">&times;</span>
+        <img id="lightbox-img" src="" alt="Foto expandida">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+    <script src="script.js"></script>
+</body>
+</html>
